@@ -428,11 +428,13 @@ class Compiler:
                 expr_span,
             )
             return Constant(expr_span, float("nan"))
-        if isinstance(expr, py_ast.Num):
+        if hasattr(py_ast, "Num") and isinstance(expr, py_ast.Num):
             return Constant(expr_span, expr.n)
-        if isinstance(expr, py_ast.Str):
+        if hasattr(py_ast, "Str") and isinstance(expr, py_ast.Str):
             return Constant(expr_span, expr.s)
-        if isinstance(expr, py_ast.NameConstant):
+        if hasattr(py_ast, "NameConstant") and isinstance(expr, py_ast.NameConstant):
+            return Constant(expr_span, expr.value)
+        if hasattr(py_ast, "Constant") and isinstance(expr, py_ast.Constant):
             return Constant(expr_span, expr.value)
         if isinstance(expr, py_ast.Call):
             return self.compile_call(expr)
